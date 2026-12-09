@@ -1,0 +1,19 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "this is the basics of the node js ",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "antd": "^6.7.3",
+    "fs": "^0.0.1-security",
+    "http": "^0.0.1-security",
+    "math": "^0.1.0",
+    "nodemon": "^3.1.14"
+  }
+}
