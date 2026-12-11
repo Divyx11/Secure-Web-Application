@@ -37,13 +37,19 @@
 }
 
 .nav-link:hover {
-  color: #ffffff36;  
+  color: #ffffff36;
 }
 
 .form-section {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.student-reg {
+  font-size: 25px;
+  color: #077b7f;
+  text-align: center;
 }
 
 .form-box {
@@ -86,7 +92,7 @@
   padding: 11px 16px;
   border: 0;
   border-radius: 7px;
-  background-color: #000;
+  background-color: #077b7f;
   color: #fff;
   font: inherit;
   font-weight: 600;
