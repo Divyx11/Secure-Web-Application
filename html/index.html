@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic HTML Page</title>
+  </head>
+  <body>
+    <h1>Welcome to the Basic HTML Page</h1>
+    <p>This is a simple HTML page.</p>
+    <p>This is a paragraph.</p>
+    <!-- heading tags -->
+    <h1>CDAC</h1>
+    <h2>CDAC</h2>
+    <h3>CDAC</h3>
+    <h4>CDAC</h4>
+    <h5>CDAC</h5>
+    <h6>CDAC</h6>
+    <!-- img tag -->
+    <img
+      src="https://images.pexels.com/photos/15011656/pexels-photo-15011656.jpeg?_gl=1*fziosf*_ga*MjA3Nzk1MDE0OS4xNzk2ODA2ODM3*_ga_8JE65Q40S6*czE3OTY4MDY4MzYkbzEkZzEkdDE3OTY4MDY4NTkkajM3JGwwJGgw"
+      alt="Network error"
+      width="200"
+    />
+    <!-- achor tag -->
+    <a href="https://cdac.in" target="_blank">CDAC website</a>
+
+    <!-- paragraph tag -->
+    <p>Cdac hyderabad ASSD Course</p>
+
+    <!-- div tag -->
+    <div style="background-color: aqua">ASSD Course</div>
+    <p style="background-color: blue">Welcome to the Course</p>
+
+    <!-- span tag -->
+    <span>ASSD course if of the 6 months</span>
+    <!-- list -->
+    <ul>
+      <li>item - 1</li>
+      <li>item - 3</li>
+      <li>item - 2</li>
+      <li>item - 5</li>
+      <li>item - 4</li>
+    </ul>
+
+    <ol>
+      <li>item - 1</li>
+      <li>item - 2</li>
+      <li>item - 3</li>
+      <li>item - 4</li>
+      <li>item - 5</li>
+    </ol>
+
+    <form action="/submit" method="post">
+      <div>
+        <label for="username"> Username</label>
+        <input
+          type="text"
+          name="username"
+          id="username"
+          placeholder="enter your username"
+          minlength="3"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="email"> email</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="enter your email"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="gender"> Gender :</label>
+        <div>
+          <label for="gender">
+            Male
+            <input type="radio" name="gender" id="gender" value="male" />
+          </label>
+        </div>
+        <div>
+          <label for="gender">
+            Female
+            <input type="radio" name="gender" id="gender" value="female" />
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <label for="Password"> Password</label>
+        <input
+          type="Password"
+          name="Password"
+          id="Password"
+          placeholder="enter your Password"
+          minlength="8"
+          required
+        />
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic Tags</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="page">
+    <nav class="navbar">
+      <h1 class="logo">Campus Connect</h1>
+      <ul class="nav-item">
+        <li class="nav-link">item 1</li>
+        <li class="nav-link">item 2</li>
+        <li class="nav-link">item 3</li>
+      </ul>
+    </nav>
+    <main>
+      <section class="form-section">
+        <form action="/submit" method="POST" class="form-box">
+          <div class="form-field">
+            <label class="form-label" for="username"> Username</label>
+            <input
+              class="form-input"
+              type="text"
+              name="username"
+              id="username"
+              placeholder="enter your username"
+              minlength="3"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="email"> email</label>
+            <input
+              class="form-input"
+              type="email"
+              name="email"
+              id="email"
+              placeholder="enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="Password"> Password</label>
+            <input
+              class="form-input"
+              type="Password"
+              name="Password"
+              id="Password"
+              placeholder="enter your Password"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <button class="form-submit" type="submit">Submit</button>
+        </form>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>
+        COPYRIGHT 2026 CDAC
+      </span>
+    </footer>
+  </body>
+</html>
