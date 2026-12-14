@@ -1,7 +1,6 @@
-import mongoose from "mongoose";
-import { connectDB } from "./db/db/js";
-import express from express;
-import { createUser, getUsers } from "./controller/user";
+import { connectDB } from "./db/db.js";
+import express from "express";
+import { createUser, getUsers } from "./controller/user.js";
 
 
 
