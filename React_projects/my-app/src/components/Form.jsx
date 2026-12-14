@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const Form = () => {
+const Form = ({ setIsForm }) => {
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -97,6 +97,7 @@ const Form = () => {
                     console.log("Date :" + date);
                     console.log("Terms : " + terms);
                     console.log("Gender :" + gender);
+                    setIsForm(false);
 
                 }}>Submit</button>
             </form>
