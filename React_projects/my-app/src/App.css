@@ -133,6 +133,12 @@
   .nav-item {
     display: none;
   }
+  .form-section{
+    margin-top:35px  ; 
+  }
+  .form-box{
+    margin-top: 5px;
+  }
 }
 
 @keyframes slideIn {
