@@ -106,7 +106,6 @@
 .footer {
   background-color: #000;
   color: white;
-  position: absolute;
   width: 100%;
   bottom: 0;
   height: 60px;
@@ -116,6 +115,47 @@
 }
 
 .react-heading {
+  text-align: center;
+}
+.dash-heading {
+  text-align: center;
+  color: #555555;
+}
+
+.post-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+}
+
+.post-card {
+  margin: 20px auto;
+  width: 400px;
+  border: 1px solid#000;
+}
+
+.post-card-image {
+  height: auto;
+  width: inherit;
+}
+.like-shares-box {
+  border-top: 1px solid rgba(0, 0, 0, 0.32);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+}
+.likes {
+  color: red;
+}
+.shares {
+  color: blue;
+}
+
+.post-des {
+  padding: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.32);
   text-align: center;
 }
 
@@ -133,10 +173,10 @@
   .nav-item {
     display: none;
   }
-  .form-section{
-    margin-top:35px  ; 
+  .form-section {
+    margin-top: 35px;
   }
-  .form-box{
+  .form-box {
     margin-top: 5px;
   }
 }

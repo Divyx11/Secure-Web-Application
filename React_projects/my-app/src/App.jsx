@@ -8,13 +8,28 @@ import Dashboard from './components/Dashboard';
 
 function App() {
   const [isForm, setIsForm] = useState(true)
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    date: "",
+    gender: "",
+    terms: false
+  })
+
+  const handleLogin = (formData) => {
+
+    setFormData(formData);
+    setIsForm(false);
+
+  }
 
   return (
     <>
       <NavBar />
-      {isForm ?
-        <Form setIsForm={setIsForm} />
-        : <Dashboard />
+      {!isForm ?
+        <Form handleLogin={handleLogin} />
+        : <Dashboard formData={formData} />
       }
       <Footer />
     </>
