@@ -60,6 +60,7 @@
   border: 1px solid rgba(0, 0, 0, 0.634);
   border-radius: 15px;
   background-color: #fff;
+  animation: slideIn 1s ease-in;
 }
 
 .form-field {
@@ -97,10 +98,12 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: all 0.2s ease-in;
 }
 
 .form-submit:hover {
   background-color: #000000ad;
+  cursor: crosshair;
 }
 
 .footer {
@@ -113,4 +116,29 @@
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;
+  }
+  .logo {
+    font-size: 24px;
+    text-align: center;
+  }
+  .form-section {
+    margin: auto 10px;
+  }
+  .nav-item {
+    display: none;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateY(-3%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
 }

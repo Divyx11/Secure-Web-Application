@@ -8,6 +8,8 @@ const app = express()
 
 connectDB()
 
+app.use(express.json());
+
 app.post("/createuser",createUser);
 app.get("/users",getUsers);
 

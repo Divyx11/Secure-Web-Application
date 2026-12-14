@@ -1,0 +1,145 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 50px;
+  background-color: rgb(0, 0, 0);
+  color: white;
+  height: 60px;
+}
+
+.logo {
+  margin: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  margin: 0 5px;
+  padding: 0 15px;
+  border: 1px solid black;
+  border-radius: 5px;
+  /* background-color: antiquewhite; */
+  /* color: black; */
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: #ffffff36;
+}
+
+.form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.student-reg {
+  font-size: 25px;
+  color: #077b7f;
+  text-align: center;
+}
+
+.form-box {
+  box-sizing: border-box;
+  width: 400px;
+  margin: 40px 0 0;
+  padding: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.634);
+  border-radius: 15px;
+  background-color: #000000;
+  animation: slideIn 1s ease-in;
+  box-shadow: #6d6d6d 10px 10px 10px;
+}
+
+.form-field {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  text-align: start;
+  margin-bottom: 6px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.form-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd3dd;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.form-input:focus {
+  border-color: #3574c8;
+  outline: 3px solid rgba(53, 116, 200, 0.16);
+}
+
+.form-submit {
+  width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 7px;
+  background-color: #077b7f;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in;
+}
+
+.form-submit:hover {
+  background-color: #00fff7ad;
+  transform: translateY(-5%);
+}
+
+.footer {
+  background-color: #000;
+  color: white;
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.react-heading {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;
+  }
+  .logo {
+    font-size: 24px;
+    text-align: center;
+  }
+  .form-section {
+    margin: auto 10px;
+  }
+  .nav-item {
+    display: none;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateY(-3%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}

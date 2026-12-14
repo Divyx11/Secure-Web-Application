@@ -8,7 +8,5 @@ export const connectDB = async () => {
     console.log("Database connected succefully");
   } catch (error) {
     console.log("Unable to conect to the DB : " + error);
-  } finally {
-    await mongoose.disconnect();
   }
 };

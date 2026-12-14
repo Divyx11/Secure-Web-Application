@@ -2,6 +2,7 @@ import { User } from "../models/user.js";
 
 const createUser = async (req, res) => {
   try {
+    console.log(req.body);
     const { name, age, address } = req.body;
 
     const newUser = await User.create({
