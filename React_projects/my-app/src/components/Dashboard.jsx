@@ -1,7 +1,7 @@
 import React from 'react'
 import PostCard from './PostCard'
 
-const Dashboard = ({ formData }) => {
+const Dashboard = () => {
 
 
     const postData = [

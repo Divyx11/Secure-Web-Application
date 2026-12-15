@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const Form = ({ handleLogin }) => {
+const Login = ({ handleLogin }) => {
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -14,19 +14,6 @@ const Form = ({ handleLogin }) => {
         <section className="form-section">
             <form className="form-box">
                 <h1 className="student-reg">Student Registration</h1>
-                <div className="form-field">
-                    <label className="form-label" htmlFor="username"> Username</label>
-                    <input
-                        className="form-input"
-                        type="text"
-                        name="username"
-                        id="username"
-                        placeholder="enter your username"
-                        minLength={3}
-                        required
-                        onChange={(e) => { setName(e.target.value) }}
-                    />
-                </div>
 
                 <div className="form-field">
                     <label className="form-label" htmlFor="email"> email</label>
@@ -55,42 +42,6 @@ const Form = ({ handleLogin }) => {
                     />
                 </div>
 
-                <div className="form-field">
-                    <label className="form-label" htmlFor="Password"> Date</label>
-                    <input
-                        className="form-input"
-                        type="date"
-                        name="date"
-                        id="date"
-                        required
-                        onChange={(e) => { setDate(e.target.value) }}
-                    />
-                </div>
-
-                <div className="form-field">
-                    <label htmlFor="gender"
-                    >Male
-                        <input type="radio" name="gender" value="male" onChange={(e) => {
-                            setGender("Male")
-                        }} />
-                    </label>
-                    <label htmlFor="gender">
-                        Female
-                        <input type="radio" name="gender" value="female" onChange={(e) => {
-                            setGender("Male")
-                        }} />
-                    </label>
-                </div>
-
-                <div className="form-field">
-                    <label htmlFor="terms">
-                        <input id="terms" type="checkbox" required onChange={(e) => {
-                            setTerms(e.target.checked)
-                        }} />
-                        Accept terms and condition
-                    </label>
-                </div>
-
                 <button className="form-submit" onClick={() => {
 
                     console.log("Name :" + name);
@@ -109,4 +60,4 @@ const Form = ({ handleLogin }) => {
     )
 }
 
-export default Form
+export default Login

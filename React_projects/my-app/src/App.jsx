@@ -1,10 +1,12 @@
 import { useState } from 'react'
 
 import './App.css'
-import { NavBar } from './components/Navbar'
 import { Footer } from './components/Footer'
-import Form from './components/Form';
 import Dashboard from './components/Dashboard';
+import Register from './components/Register';
+import Login from './components/Login';
+import { NavBar } from './components/Navbar';
+import { Route, Routes } from 'react-router';
 
 function App() {
   const [isForm, setIsForm] = useState(true)
@@ -27,10 +29,13 @@ function App() {
   return (
     <>
       <NavBar />
-      {!isForm ?
-        <Form handleLogin={handleLogin} />
-        : <Dashboard formData={formData} />
-      }
+      <Routes>
+
+        <Route path='/login' element={<Register />} />
+        <Route path='/login' element={<Login />} />
+        <Route path='/dashboard' element={<Dashboard />} />
+
+      </Routes>
       <Footer />
     </>
   )
