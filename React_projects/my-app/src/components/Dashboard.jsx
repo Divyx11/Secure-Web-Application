@@ -112,16 +112,14 @@ const Dashboard = () => {
         }
     ]
 
-
-
     return (
         <div>
             <h1 className='dash-heading'>
                 Posts
             </h1>
             <div className='post-cards'>
-                {postData.map((post) => {
-                    return <PostCard postData={post} />
+                {postData.map((post, i) => {
+                    return <PostCard key={i} postData={post} />
                 })}
             </div>
         </div>

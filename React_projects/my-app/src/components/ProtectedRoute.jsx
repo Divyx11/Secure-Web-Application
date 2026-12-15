@@ -1,18 +1,16 @@
 import React from 'react'
 import { Children } from 'react'
-import { Outlet, useNavigate } from 'react-router'
+import { Navigate, Outlet, useNavigate } from 'react-router'
 
 const ProtectedRoute = () => {
-    const navigate = useNavigate()
+    // const navigate = useNavigate()
     const user = JSON.parse(localStorage.getItem("user"))
 
     if (!user) {
-        return navigate("/")
+        return <Navigate to="/" replace />;
     }
 
-    return (
-        <Outlet />
-    )
+    return <Outlet />;
 }
 
 export default ProtectedRoute

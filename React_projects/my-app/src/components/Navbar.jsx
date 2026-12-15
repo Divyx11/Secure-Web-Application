@@ -21,11 +21,8 @@ export const NavBar = () => {
                                 <>
                                     {
                                         userRole === "admin" ? <>
-                                            <Link className={"nav-link"} to="/dashboard">Admin Dashboard</Link>
-                                            <span className={"nav-link"} onClick={() => {
-                                                localStorage.clear()
-                                                navigate("/")
-                                            }} >Logout</span>
+                                            <Link className={"nav-link"} to="/admin-dashboard">Admin Dashboard</Link>
+                                            <Link className={"nav-link"} to="/user-management">User Management</Link>
                                         </> :
                                             <>
 
@@ -33,25 +30,18 @@ export const NavBar = () => {
                                                 <Link className={"nav-link"} to="/dashboard">Dashboard</Link>
                                                 <Link className={"nav-link"} to="/contact-us" >Contact Us</Link>
                                                 <Link className={"nav-link"} to="/about-us" >About Us</Link>
-                                                <span className={"nav-link"} onClick={() => {
-                                                    localStorage.clear()
-                                                    navigate("/")
-                                                }} >Logout</span>
                                             </>
                                     }
+                                    <span className={"nav-link"} onClick={() => {
+                                        localStorage.clear()
+                                        navigate("/")
+                                    }} >Logout</span>
                                 </>
                                 : <>
                                     <Link className={"nav-link"} to="/">Login</Link>
                                     <Link className={"nav-link"} to="/register">Register</Link>
                                 </>
-
                         }
-
-                        {/* <Link to="/home"> Home </Link>
-                    <Link to="/dashboard"> Dashboard </Link>
-                    <Link to="/contact-us"> contact-us </Link> */}
-
-
                     </ul>
                 </nav>
             </header>

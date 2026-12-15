@@ -8,6 +8,9 @@ import Login from './components/Login';
 import { NavBar } from './components/Navbar';
 import { Route, Routes } from 'react-router';
 import ProtectedRoute from './components/ProtectedRoute';
+import RoleBasedRoute from './components/RoleBasedRoute';
+import AdminDashboard from './components/AdminDashboard';
+import Unautorised from './components/Unautorised';
 
 function App() {
   const [isForm, setIsForm] = useState(false)
@@ -34,16 +37,16 @@ function App() {
 
         <Route path='/register' element={<Register onLogin={handleLogin} />} />
         <Route path='/' element={<Login />} />
+        <Route path='/unauthorised' element={<Unautorised />} />
 
-        <Route element={<ProtectedRoute />} >
+        <Route element={<ProtectedRoute />} allowedRoutes >
+          <Route element={<RoleBasedRoute />}>
+            <Route path='/admin-dashboard' element={<AdminDashboard />} />
+          </Route>
           <Route path='/dashboard' element={<Dashboard />} />
         </Route>
 
       </Routes>
-
-      {/* <ProtectedRoute>
-        <Route path='/dashboard' element={<Dashboard />} />
-      </ProtectedRoute> */}
 
       <Footer />
     </>
