@@ -7,9 +7,10 @@ import Register from './components/Register';
 import Login from './components/Login';
 import { NavBar } from './components/Navbar';
 import { Route, Routes } from 'react-router';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
-  const [isForm, setIsForm] = useState(true)
+  const [isForm, setIsForm] = useState(false)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -32,11 +33,18 @@ function App() {
       <Routes>
 
         <Route path='/register' element={<Register onLogin={handleLogin} />} />
-        <Route path='/login' element={<Login onLogin={handleLogin} />} />
-        
-        <Route path='/dashboard' element={<Dashboard />} />
+        <Route path='/' element={<Login />} />
+
+        <Route element={<ProtectedRoute />} >
+          <Route path='/dashboard' element={<Dashboard />} />
+        </Route>
 
       </Routes>
+
+      {/* <ProtectedRoute>
+        <Route path='/dashboard' element={<Dashboard />} />
+      </ProtectedRoute> */}
+
       <Footer />
     </>
   )

@@ -1,18 +1,45 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router';
 
-const Login = ({ handleLogin }) => {
+const Login = () => {
 
-    const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [date, setDate] = useState("");
-    const [gender, setGender] = useState("");
-    const [terms, setTerms] = useState(false);
+
+    const navigate = useNavigate();
+
+    const dummyUsers = {
+        "d@gmail.com": {
+            role: "user",
+            id: 0,
+            name: "Deep"
+        },
+        "admin@gmail.com": {
+            role: "admin",
+            id: 2,
+            name: "Admin"
+        }
+    }
+
+    const handleLogin = (e) => {
+        e.preventDefault();
+
+        const user = dummyUsers[email]
+        if (!user) {
+            alert("user is not registered")
+            return;
+        }
+
+        localStorage.setItem("user", JSON.stringify(user))
+        navigate("/dashboard");
+        return;
+
+    }
 
 
     return (
         <section className="form-section">
-            <form className="form-box">
+            <form className="form-box" >
                 <h1 className="student-reg">Student Registration</h1>
 
                 <div className="form-field">
@@ -42,18 +69,7 @@ const Login = ({ handleLogin }) => {
                     />
                 </div>
 
-                <button className="form-submit" onClick={() => {
-
-                    console.log("Name :" + name);
-                    console.log("Email :" + email);
-                    console.log("Date :" + date);
-                    console.log("Terms : " + terms);
-                    console.log("Gender :" + gender);
-                    handleLogin({
-                        name, email, date, gender, terms
-                    })
-
-                }}>Submit</button>
+                <button className="form-submit" onClick={handleLogin}>Submit</button>
             </form>
 
         </section>
