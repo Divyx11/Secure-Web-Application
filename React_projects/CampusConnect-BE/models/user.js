@@ -7,4 +7,4 @@ const userSchema = mongoose.Schema({
   password: { type: String, required: true },
 });
 
-export const User = mongoose.Model("users", userSchema);
+export const User = mongoose.model("users", userSchema);

@@ -8,25 +8,10 @@ const app = express();
 
 app.use(express.json());
 
-app.use(logger);
-
 connectDB();
 
 app.use("/user", userRouter);
 
-app.get("/", (req, res) => {
-  res.status(200).send("Welcome to the campus Connect!!!!   👋👋👋👋👋👋👋👋");
-});
-
-app.post("/createUser", myMiddleWare, (req, res) => {
-  const data = req.body;
-  console.log(data);
-  res.status(201).json({
-    success: true,
-    message: "User created Succefully",
-    data,
-  });
-});
 
 app.put("/updateUser", (req, res) => {
   res.status(200).json({

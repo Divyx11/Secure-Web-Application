@@ -1,5 +1,45 @@
-export const registerUser = (req, res) => {
-  res.status(201).json({
-    message: "registered Successfully",
-  });
+import { User } from "../models/user.js";
+
+export const registerUser = async (req, res) => {
+  const { name, username, password, email } = req.body;
+  const userData = {
+    name,
+    username,
+    password,
+    email,
+  };
+
+  try {
+    if (!name || !username || !password || !email) {
+      res.status(400).json({
+        message: "Invalid Details",
+        success: false,
+      });
+    }
+
+    const alreadyUser = await User.findOne({ email });
+    if (alreadyUser) {
+      return res.status(200).json({
+        message: `User already exists!!!${email}`,
+
+      });
+    }
+
+    await User.create({
+      name,
+      email,
+      password,
+      username,
+    });
+
+    return res.status(201).json({
+      message: "registered Successfully",data:userData
+    });
+  } catch (error) {
+    console.log("Register Error: " + error.message);
+    res.status(400).json({
+      message: "Invalid Details",
+      success: false,
+    });
+  }
 };
