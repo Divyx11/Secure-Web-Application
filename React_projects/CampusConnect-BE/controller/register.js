@@ -1,0 +1,5 @@
+export const registerUser = (req, res) => {
+  res.status(201).json({
+    message: "registered Successfully",
+  });
+};
