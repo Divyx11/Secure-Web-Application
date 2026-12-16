@@ -39,7 +39,7 @@ function App() {
         <Route path='/' element={<Login />} />
         <Route path='/unauthorised' element={<Unautorised />} />
 
-        <Route element={<ProtectedRoute />} allowedRoutes >
+        <Route element={<ProtectedRoute />}>
           <Route element={<RoleBasedRoute />}>
             <Route path='/admin-dashboard' element={<AdminDashboard />} />
           </Route>
