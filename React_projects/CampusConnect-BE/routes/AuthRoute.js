@@ -5,6 +5,7 @@ import {
   findUsers,
   loginUser,
   registerUser,
+  updateUser,
 } from "../controller/user.js";
 
 const authRouter = Router();
@@ -18,5 +19,9 @@ authRouter.delete("/delete", deleteUser);
 authRouter.get("/user", findUser);
 
 authRouter.get("/users", findUsers);
+
+authRouter.patch("/updateUser", updateUser);
+
+authRouter.put("/updateUser", updateUser);
 
 export default authRouter;

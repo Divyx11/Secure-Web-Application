@@ -230,3 +230,67 @@ export const findUsers = async (req, res) => {
     });
   }
 };
+
+export const updateUser = async (req, res) => {
+  const { name, email, role, username } = req.body;
+  try {
+    if (!name) {
+      return res.status(400).json({
+        message: "Name is Missing",
+        success: false,
+      });
+    } else if (!username) {
+      return res.status(400).json({
+        message: "username is missing",
+        success: false,
+      });
+    } else if (!role) {
+      return res.status(400).json({
+        message: "role is missing",
+        success: false,
+      });
+    } else if (!email) {
+      return res.status(400).json({
+        message: "email is missing",
+        success: false,
+      });
+    }
+
+    if (typeof email !== "string") {
+      return res.status(400).json({
+        message: "Invalid email format",
+        status: false,
+      });
+    }
+
+    const alreadyUser = await User.findOne({ email });
+    if (!alreadyUser) {
+      return res.status(200).json({
+        message: `User Not Found`,
+        status: false,
+      });
+    }
+
+    const user = await User.findOneAndUpdate(
+      { email },
+      { name, email, username, role },
+      { new: true, runValidators: true },
+    );
+
+    return res.status(200).json({
+      message: "User is updated",
+      status: true,
+      data: user,
+    });
+
+    
+  } catch (error) {
+    console.log("update Error: " + error.message);
+    res.status(400).json({
+      message: "Invalid Details",
+      success: false,
+    });
+  }
+};
+
+
