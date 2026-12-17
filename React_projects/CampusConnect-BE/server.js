@@ -1,6 +1,6 @@
 import express from "express";
 import { logger, myMiddleWare } from "./middleware/myMiddleware.js";
-import userRouter from "./routes/AuthRoute.js";
+import authRouter from "./routes/AuthRoute.js";
 import "dotenv/config";
 import connectDB from "./config/db.js";
 
@@ -10,7 +10,7 @@ app.use(express.json());
 
 connectDB();
 
-app.use("/user", userRouter);
+app.use("/auth", authRouter);
 
 
 app.put("/updateUser", (req, res) => {
