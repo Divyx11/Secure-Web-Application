@@ -9,9 +9,3 @@ export const myMiddleWare = (req, res, next) => {
   }
   next();
 };
-
-export const logger = (req, res, next) => {
-  const data = req.body;
-  console.log("Looger ----------------->", data);
-  next();
-};

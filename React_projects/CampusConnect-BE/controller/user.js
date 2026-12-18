@@ -1,5 +1,7 @@
+import JwtToken from "react-auth-kit/token/JwtToken";
 import { User } from "../models/user.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 export const registerUser = async (req, res) => {
   const { name, username, password, email, role } = req.body;
@@ -112,11 +114,21 @@ export const loginUser = async (req, res) => {
 
     const isCorrectPass = bcrypt.compare(password, user.password);
 
+    const payload = {
+      id: user._id,
+      name: user.name,
+      role: user.role,
+    };
+
+    const token = jwt.sign(payload, process.env.JWT_SECRET_KEY, {
+      expiresIn: "15m",
+    });
+
     if (user && isCorrectPass) {
       return res.status(200).json({
         message: "User found Successfully",
         status: true,
-        data: user,
+        token: token,
       });
     } else {
       return res.status(401).json({
@@ -282,8 +294,6 @@ export const updateUser = async (req, res) => {
       status: true,
       data: user,
     });
-
-    
   } catch (error) {
     console.log("update Error: " + error.message);
     res.status(400).json({
@@ -292,5 +302,3 @@ export const updateUser = async (req, res) => {
     });
   }
 };
-
-

@@ -7,6 +7,7 @@ import {
   registerUser,
   updateUser,
 } from "../controller/user.js";
+import { verifyToken } from "../middleware/verifyToken.js";
 
 const authRouter = Router();
 
@@ -14,14 +15,14 @@ authRouter.post("/register", registerUser);
 
 authRouter.post("/login", loginUser);
 
-authRouter.delete("/delete", deleteUser);
+authRouter.delete("/delete", verifyToken, deleteUser);
 
-authRouter.get("/user", findUser);
+authRouter.get("/user", verifyToken, findUser);
 
-authRouter.get("/users", findUsers);
+authRouter.get("/users", verifyToken, findUsers);
 
-authRouter.patch("/updateUser", updateUser);
+authRouter.patch("/updateUser", verifyToken, updateUser);
 
-authRouter.put("/updateUser", updateUser);
+authRouter.put("/updateUser", verifyToken, updateUser);
 
 export default authRouter;
