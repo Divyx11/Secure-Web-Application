@@ -7,8 +7,10 @@ import { verifyToken } from "./middleware/verifyToken.js";
 import userRouter from "./routes/userRoute.js";
 import { requireAdmin } from "./middleware/verifyRols.js";
 import postRouter from "./routes/postRoute.js";
+import cors from "cors";
 
 const app = express();
+app.use(cors({ origin: "http://localhost:5173" }));
 
 app.use(express.json());
 
