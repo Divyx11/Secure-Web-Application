@@ -192,7 +192,8 @@ export const deleteUser = async (req, res) => {
 };
 
 export const findUser = async (req, res) => {
-  const { email } = req.body;
+  const { email } = req.query;
+
   try {
     if (!email) {
       return res.status(400).json({
@@ -207,12 +208,14 @@ export const findUser = async (req, res) => {
       });
     }
     const user = await User.findOne({ email });
+
     if (!user) {
       return res.status(401).json({
         message: "User not found",
         status: false,
       });
     }
+
     return res.status(200).json({
       message: "User found",
       status: true,
@@ -302,3 +305,5 @@ export const updateUser = async (req, res) => {
     });
   }
 };
+
+

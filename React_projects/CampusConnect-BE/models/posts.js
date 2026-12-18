@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 
 const postSchema = mongoose.Schema({
-  text: { type: String, required: true, trim: true, maxLength: 500 },
+  des: { type: String, required: true, trim: true, maxLength: 500 },
   image: { type: String, default: "" },
-  imageData: { type: String, select: false },
+  imageData: { type: Buffer, select: false },
   imageType: { type: String, select: false },
   author: {
     type: mongoose.Schema.Types.ObjectId,
@@ -13,4 +13,4 @@ const postSchema = mongoose.Schema({
   likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "users" }],
 });
 
-export const postModel = mongoose.Schema("posts", postSchema);
+export const postModel = mongoose.model("posts", postSchema);

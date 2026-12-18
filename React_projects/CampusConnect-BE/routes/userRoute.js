@@ -7,7 +7,6 @@ import {
   registerUser,
   updateUser,
 } from "../controller/user.js";
-import { verifyToken } from "../middleware/verifyToken.js";
 
 const userRouter = Router();
 
